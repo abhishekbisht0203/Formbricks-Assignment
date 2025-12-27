@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: formbricks
+      POSTGRES_PASSWORD: formbricks
+      POSTGRES_DB: formbricks
+    volumes:
+      - fb-db:/var/lib/postgresql/data
+
+  formbricks:
+    image: formbricks/formbricks:latest
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgres://formbricks:formbricks@db:5432/formbricks
+      NEXTAUTH_SECRET: secret
+      NEXTAUTH_URL: http://localhost:3000
+      ENCRYPTION_KEY: 32_char_random_string_here
+
+volumes:
+  fb-db:
